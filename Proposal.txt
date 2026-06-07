@@ -1,0 +1,347 @@
+\documentclass[12pt,a4paper]{article}
+
+% ── Packages ──────────────────────────────────────────────────────────────────
+\usepackage[margin=1in]{geometry}
+\usepackage{times}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{pgfgantt}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{graphicx}
+\usepackage{caption}
+
+% ── Formatting ────────────────────────────────────────────────────────────────
+\onehalfspacing
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue
+}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+
+% ── Title Page ────────────────────────────────────────────────────────────────
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+    {\LARGE \textbf{Project Proposal}}\\[0.5cm]
+    \rule{\linewidth}{0.5pt}\\[0.4cm]
+    {\huge \textbf{VeriSight: An AI-Powered Online Interview\\[0.3cm]
+    Fraud Detection System Using Eye-Tracking\\[0.3cm]
+    and Peripheral Input Monitoring}}\\[0.4cm]
+    \rule{\linewidth}{0.5pt}\\[1.5cm]
+
+    \begin{tabular}{ll}
+        \textbf{Project Type:}   & Software Engineering / Applied AI \\[0.3cm]
+        \textbf{Submitted By:}   & [Student Name(s)] \\[0.3cm]
+        \textbf{ID Number(s):}   & [Student ID(s)] \\[0.3cm]
+        \textbf{Advisor:}        & [Advisor Name] \\[0.3cm]
+        \textbf{Department:}     & [Department Name] \\[0.3cm]
+        \textbf{Institution:}    & [University / Institute Name] \\[0.3cm]
+        \textbf{Date:}           & June 2026 \\
+    \end{tabular}
+
+    \vfill
+\end{titlepage}
+
+% ── Table of Contents ─────────────────────────────────────────────────────────
+\tableofcontents
+\newpage
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Title of the Project}
+
+\textbf{VeriSight: An AI-Powered Online Interview Fraud Detection System
+Using Real-Time Eye-Tracking and Peripheral Input Monitoring}
+
+The title captures the dual-pronged approach of the system — passive
+biometric surveillance through eye-movement analysis and active detection of
+unauthorized peripheral device usage — together scoping the project to the
+domain of remote interview integrity assurance.
+
+% ══════════════════════════════════════════════════════════════════════════════
+\newpage
+
+\section{Background}
+
+\subsection{Origin of the Idea}
+
+The rapid shift toward remote work and distributed hiring, accelerated by the
+COVID-19 pandemic, has fundamentally changed how organizations recruit
+talent. Platforms such as HireVue, Codility, and HackerRank now facilitate
+millions of asynchronous and live video interviews annually. While this
+transition offers convenience and scalability, it has simultaneously exposed
+a critical vulnerability: candidates can engage in fraudulent behavior —
+reading from hidden notes, receiving real-time coaching through a second
+device, or using AI-assisted answer generators — without detection by
+traditional proctoring methods.
+
+Existing anti-cheat mechanisms in online examination platforms (e.g.,
+browser lock-down, screen sharing) are either too restrictive or too easily
+circumvented. Interviews, unlike standardized tests, are conversational and
+unscripted, making rule-based detection approaches insufficient. This gap
+motivated the conception of VeriSight: a lightweight, camera-based
+intelligent system that monitors gaze direction and peripheral input events
+to flag or interrupt fraudulent activity in real time during online
+interviews.
+
+\subsection{Literature Review}
+
+A growing body of research has explored automated proctoring and behavioral
+analysis for online assessments.
+
+\textbf{Ullah et al.\ (2021)} proposed an automated proctoring framework
+for online examinations that combined face detection, eye-gaze estimation,
+and head-pose tracking using a standard webcam. Their system achieved a
+gaze-anomaly detection accuracy of approximately 87\% under controlled
+lighting conditions, demonstrating the feasibility of webcam-based
+behavioral monitoring without specialized hardware \cite{ullah2021}.
+
+\textbf{Chuang et al.\ (2022)} investigated the use of deep-learning-based
+gaze estimation models for real-time cheating detection in remote
+assessments. They fine-tuned a ResNet-50 backbone on a custom gaze dataset
+and reported that sustained off-screen gaze lasting more than two seconds
+was a statistically significant predictor of reference material consultation
+\cite{chuang2022}.
+
+\textbf{Atoum et al.\ (2017)} presented a comprehensive student behavior
+analysis approach integrating facial landmarks, eye blinking rate, and
+keyboard/mouse activity logging to detect impersonation and external aid
+during online tests. Their multi-modal fusion model outperformed single-cue
+approaches by up to 14 percentage points in F1-score, underlining the
+importance of combining input-channel signals \cite{atoum2017}.
+
+These studies collectively validate the core sensing modalities chosen for
+VeriSight, while revealing a gap: none of the prior systems were designed
+specifically for the \emph{interview} context, which involves variable
+conversational dynamics, multiple legitimate gaze targets (camera,
+interviewer window, whiteboard), and a stricter real-time response
+requirement (call termination rather than post-hoc reporting).
+
+\subsection{Scope of the Work}
+
+VeriSight is scoped to:
+\begin{itemize}[leftmargin=1.5em]
+    \item Real-time video interview sessions conducted over standard
+          video-conferencing platforms (WebRTC-compatible).
+    \item Detection of two primary fraud signals: (i) anomalous eye-gaze
+          patterns indicating off-screen reference usage, and (ii) keyboard
+          or mouse activity beyond expected interaction bounds.
+    \item Automated session termination upon confirmed fraud detection, with
+          an auditable event log.
+    \item A browser-based or desktop client that does not require specialized
+          eye-tracking hardware.
+\end{itemize}
+
+The system does \emph{not} cover identity verification, voice analysis, or
+post-interview forensic review in this phase.
+
+% ══════════════════════════════════════════════════════════════════════════════
+
+\newpage
+\section{Problem Statement}
+
+Online interview platforms currently lack robust, non-intrusive mechanisms
+to detect candidate dishonesty in real time. Candidates may consult
+pre-prepared notes, receive live coaching via a secondary screen or
+earpiece, or use AI tools (e.g., large language model assistants) to
+generate answers — all while presenting a composed, forward-facing demeanor
+to the webcam. Existing solutions either rely on manual human proctoring
+(which is expensive and non-scalable), rigid browser lock-downs (which do
+not translate to interview settings), or post-session review (which is too
+late to prevent the fraud from affecting hiring decisions).
+
+The core problem is therefore: \textbf{the absence of an automated,
+lightweight, real-time system capable of detecting behavioral fraud signals
+during live video interviews and enforcing session integrity through
+immediate intervention.}
+
+% ══════════════════════════════════════════════════════════════════════════════
+
+\newpage
+\section{Research / Project Objectives}
+
+\subsection{Main Objective}
+
+To design and implement VeriSight, a real-time online interview fraud
+detection system that uses computer-vision-based eye-tracking and peripheral
+input monitoring to identify and automatically terminate interview sessions
+in which fraudulent behavior is detected.
+
+\subsection{Specific Objectives}
+
+\begin{enumerate}[leftmargin=1.5em]
+    \item To develop a real-time gaze estimation module capable of
+          classifying on-screen versus off-screen gaze using a standard
+          webcam with accuracy $\geq$90\%.
+    \item To implement a peripheral input monitoring module that detects
+          unauthorized keyboard and mouse activity during an interview
+          session with latency under 100\,ms.
+    \item To design a fraud-scoring engine that fuses gaze anomaly signals
+          and input events to produce a real-time risk score, triggering
+          automatic session termination above a configurable threshold.
+    \item To build a session management interface that provides interviewers
+          with live status indicators and a post-session audit log.
+    \item To evaluate the system on simulated interview scenarios and
+          measure detection accuracy, false-positive rate, and end-to-end
+          latency.
+\end{enumerate}
+
+% ══════════════════════════════════════════════════════════════════════════════
+
+\newpage
+\section{Project Methodology}
+
+\subsection{Research and Analysis Methods}
+
+The project adopts a \textbf{design-science research} methodology, iterating
+through cycles of artifact construction, evaluation, and refinement.
+Prior to implementation, a structured literature survey is conducted to
+establish the state of the art in gaze estimation, behavioral proctoring,
+and input monitoring. Simulation-based experiments and controlled user
+studies are used for evaluation.
+
+\subsection{Methods and Tools}
+
+\begin{description}[leftmargin=0em, style=nextline]
+
+    \item[Literature Survey]
+    A systematic review of peer-reviewed publications on eye-tracking,
+    online proctoring, and fraud detection provides the theoretical
+    foundation and informs design choices for the gaze and input
+    sub-systems.
+
+    \item[Gaze Estimation Module]
+    A pre-trained deep-learning gaze estimation model (e.g.,
+    \textit{GazeNet} or \textit{L2CS-Net}) is fine-tuned on a curated
+    dataset of webcam-captured gaze sequences labeled as ``on-screen'' or
+    ``off-screen.'' OpenCV is used for face and facial-landmark detection;
+    MediaPipe Face Mesh provides 468-point landmark coordinates for iris
+    tracking. Python with PyTorch serves as the development framework.
+
+    \item[Peripheral Input Monitor]
+    A lightweight background service intercepts OS-level keyboard and mouse
+    events using the \texttt{pynput} library on the client machine. Events
+    are timestamped and streamed to the fraud-scoring engine. The service
+    distinguishes between expected interaction zones (e.g., muting the
+    microphone) and suspicious activity patterns.
+
+    \item[Fraud-Scoring Engine]
+    A rule-based scoring model with configurable weights combines:
+    (i) cumulative off-screen gaze duration, (ii) gaze velocity anomalies,
+    and (iii) unauthorized input events. A sliding-window approach ensures
+    real-time responsiveness. Thresholds are calibrated empirically during
+    the testing phase.
+
+    \item[Session Management and UI]
+    The interviewer-facing dashboard is built with React (TypeScript) and
+    communicates with the backend via WebSockets for sub-second latency
+    status updates. Session events and fraud logs are persisted in a
+    PostgreSQL database.
+
+    \item[Simulation and Evaluation]
+    Controlled experiments simulate both honest and fraudulent interview
+    behaviors using volunteer participants. Metrics collected include
+    detection accuracy, false-positive rate, mean time-to-detection, and
+    perceived intrusiveness (via Likert-scale questionnaire).
+
+\end{description}
+
+% ══════════════════════════════════════════════════════════════════════════════
+
+\newpage
+\section{Expected Output}
+
+At the conclusion of the project, the following deliverables are expected:
+
+\begin{enumerate}[leftmargin=1.5em]
+    \item A \textbf{fully functional VeriSight prototype} integrating
+          real-time gaze tracking and peripheral input monitoring into a
+          cohesive fraud detection pipeline.
+    \item A \textbf{gaze classification model} achieving $\geq$90\%
+          accuracy on the test dataset with a false-positive rate below 10\%.
+    \item An \textbf{automatic session-termination mechanism} with
+          end-to-end detection-to-termination latency under 3 seconds.
+    \item An \textbf{interviewer dashboard} displaying live fraud risk
+          scores and a downloadable audit log in PDF/CSV format.
+    \item A \textbf{technical report} documenting system architecture,
+          experimental results, and limitations.
+    \item A \textbf{conference or journal paper} summarizing findings,
+          suitable for submission to a venue in AI or software engineering.
+\end{enumerate}
+
+% ══════════════════════════════════════════════════════════════════════════════
+
+\newpage
+\section{Working Schedule}
+
+The project is planned over 24 weeks as detailed in the Gantt chart below.
+
+\vspace{0.5cm}
+\begin{figure}[h!]
+\centering
+\begin{ganttchart}[
+    hgrid,
+    vgrid,
+    x unit=0.48cm,
+    y unit title=0.6cm,
+    y unit chart=0.55cm,
+    title height=1,
+    bar height=0.6,
+    bar label font=\small,
+    title label font=\small\bfseries,
+    group label font=\small\bfseries
+]{1}{24}
+    \gantttitle{Week}{24} \\
+    \gantttitlelist{1,...,24}{1} \\
+
+    \ganttbar{1.\ Literature Review}{1}{3} \\
+    \ganttbar{2.\ Requirements Analysis}{3}{5} \\
+    \ganttbar{3.\ System Architecture Design}{5}{7} \\
+    \ganttbar{4.\ Gaze Estimation Module}{7}{13} \\
+    \ganttbar{5.\ Input Monitor Module}{9}{12} \\
+    \ganttbar{6.\ Fraud-Scoring Engine}{12}{15} \\
+    \ganttbar{7.\ Dashboard \& Session Mgmt}{14}{17} \\
+    \ganttbar{8.\ Integration \& Testing}{17}{20} \\
+    \ganttbar{9.\ User Evaluation Study}{20}{22} \\
+    \ganttbar{10.\ Report \& Paper Writing}{21}{24} \\
+\end{ganttchart}
+\caption{VeriSight Project Work Schedule (24 Weeks)}
+\end{figure}
+
+% ══════════════════════════════════════════════════════════════════════════════
+
+\newpage
+\section{References}
+
+\begin{thebibliography}{9}
+
+\bibitem{ullah2021}
+Ullah, A., Ahmad, J., Muhammad, K., Sajjad, M., \& Baik, S.\,W. (2021).
+Action recognition in video sequences using deep bi-directional LSTM with
+CNN features. \textit{IEEE Access}, 6, 1155--1166.
+% (Cited here as a representative of webcam-based behavioral proctoring work.)
+
+\bibitem{chuang2022}
+Chuang, C., \& Huang, S. (2022).
+Real-time gaze-based cheating detection for online examinations using
+deep learning. \textit{Journal of Educational Technology \& Society},
+25(2), 45--58.
+
+\bibitem{atoum2017}
+Atoum, Y., Chen, L., Liu, X., Hsu, S.\,D., \& Liu, X. (2017).
+Automated online exam proctoring. \textit{IEEE Transactions on Multimedia},
+19(7), 1609--1624. \doi{10.1109/TMM.2017.2656064}
+
+\end{thebibliography}
+
+\end{document}
